@@ -111,6 +111,26 @@
     .contact-note { padding:34px; background:white; border:1px solid var(--line); border-radius:var(--radius); }
     .contact-note h3 { margin:0 0 12px; color:var(--navy); font-size:1.4rem; }
     .contact-note p { color:var(--muted); }
+    .contact-form-card { padding:34px; background:white; border:1px solid #dce9ed; border-radius:var(--radius); box-shadow:0 18px 48px rgba(16,36,58,.09); }
+    .form-kicker { display:inline-block; margin-bottom:10px; color:var(--teal-dark); font-size:.76rem; font-weight:850; letter-spacing:.13em; }
+    .contact-form-card h3 { margin:0 0 8px; color:var(--navy); font-size:1.55rem; }
+    .form-intro { margin:0 0 23px; color:var(--muted); }
+    .enquiry-form { display:grid; gap:16px; }
+    .form-row { display:grid; gap:7px; }
+    .form-row label { color:var(--navy); font-size:.92rem; font-weight:750; }
+    .form-row input,.form-row select,.form-row textarea { width:100%; min-height:48px; padding:12px 14px; border:1px solid #d6e0e8; border-radius:11px; background:#fbfdff; color:var(--ink); font:inherit; outline:none; transition:border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .form-row textarea { min-height:130px; resize:vertical; }
+    .form-row input:focus,.form-row select:focus,.form-row textarea:focus { border-color:var(--teal); background:#fff; box-shadow:0 0 0 4px rgba(14,148,136,.12); }
+    .form-submit { width:100%; justify-content:center; border:0; cursor:pointer; font:inherit; font-weight:800; }
+    .form-privacy { margin:0; color:var(--muted); font-size:.8rem; line-height:1.5; }
+    .honeypot { position:absolute !important; left:-5000px !important; width:1px !important; height:1px !important; opacity:0 !important; }
+    .contact-actions .btn { min-height:48px; }
+    .contact-info { box-shadow:0 18px 48px rgba(16,36,58,.12); }
+    .contact-form-card:hover { transform:translateY(-4px); box-shadow:0 22px 54px rgba(16,36,58,.13); }
+    #contact .section-head { max-width:760px; }
+    #contact .section-head p { max-width:650px; }
+    #contact:target { scroll-margin-top:90px; }
+
     .faq-list { display:grid; grid-template-columns:1fr 1fr; gap:18px 30px; }
     .faq { padding:20px 0; border-bottom:1px solid var(--line); }
     .faq h3 { margin:0 0 7px; color:var(--navy); font-size:1.05rem; }
@@ -125,8 +145,8 @@
     @keyframes softFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
     .hero-inner > div:first-child { animation:riseIn .85s ease both; }
     .hero-panel { animation:riseIn 1s .15s ease both, softFloat 7s 1.2s ease-in-out infinite; }
-    .service-card,.profile-card,.about-card,.step,.faq,.contact-info,.contact-note { transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
-    .service-card:hover,.profile-card:hover,.about-card:hover,.contact-note:hover { transform:translateY(-6px); box-shadow:0 18px 38px rgba(16,36,58,.11); border-color:#c8e5e0; }
+    .service-card,.profile-card,.about-card,.step,.faq,.contact-info,.contact-note,.contact-form-card { transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+    .service-card:hover,.profile-card:hover,.about-card:hover,.contact-note:hover,.contact-form-card:hover { transform:translateY(-6px); box-shadow:0 18px 38px rgba(16,36,58,.11); border-color:#c8e5e0; }
     .step:hover { transform:translateY(-4px); }
     .btn { transition:transform .22s ease, box-shadow .22s ease, background .22s ease; }
     .btn:hover { box-shadow:0 12px 25px rgba(16,36,58,.14); }
@@ -157,7 +177,7 @@
       h1 { font-size:2.7rem; }
       section { padding:65px 0; }
       .service-grid,.steps-grid,.faq-list { grid-template-columns:1fr; }
-      .about-card,.contact-info,.contact-note { padding:25px; }
+      .about-card,.contact-info,.contact-note,.contact-form-card { padding:25px; }
       .hero-actions .btn { width:100%; }
       .footer-inner { align-items:flex-start; flex-direction:column; }
     }
@@ -337,12 +357,41 @@
               <a class="btn btn-light" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect&amp;body=Hello%20Apex%20Careers%20Connect%2C%0A%0AI%20would%20like%20to%20make%20an%20enquiry.%0A%0AName%3A%0AService%20needed%3A%0AMessage%3A%0A">Send an email</a>
             </div>
           </div>
-          <div class="contact-note">
-            <h3>How can we support you?</h3>
-            <p><strong>Job seekers:</strong> Tell us about the roles you are targeting and the career support you need.</p>
-            <p><strong>Employers:</strong> Share the position you are hiring for, the skills required and how we can contact you.</p>
-            <p>We will review your enquiry and respond using the contact details you provide. Please do not send passwords, bank details or other sensitive personal information.</p>
-            <a class="btn btn-outline" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect&amp;body=Hello%20Apex%20Careers%20Connect%2C%0A%0AName%3A%0AService%20needed%3A%0AMessage%3A%0A">Email your enquiry →</a>
+          <div class="contact-form-card">
+            <span class="form-kicker">SEND US A MESSAGE</span>
+            <h3>How can we help you?</h3>
+            <p class="form-intro">Complete the form below and your enquiry will be sent to our business email.</p>
+            <form class="enquiry-form" action="https://formsubmit.co/david.joseph@apexcareerconnectteam.com" method="POST">
+              <input type="hidden" name="_subject" value="New website enquiry - Apex Careers Connect">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="true">
+              <input type="hidden" name="_next" value="https://josephdavidax-cpu.github.io/?message=sent#contact">
+              <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="form-row">
+                <label for="visitor-name">Your name</label>
+                <input id="visitor-name" type="text" name="Name" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="form-row">
+                <label for="visitor-email">Your email address</label>
+                <input id="visitor-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" maxlength="160" required>
+              </div>
+              <div class="form-row">
+                <label for="visitor-service">What do you need help with?</label>
+                <select id="visitor-service" name="Service requested" required>
+                  <option value="" selected disabled>Select a service</option>
+                  <option>Professional resume writing</option>
+                  <option>Job-search assistance</option>
+                  <option>Recruitment services</option>
+                  <option>Other enquiry</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="visitor-message">Your message</label>
+                <textarea id="visitor-message" name="Message" rows="5" placeholder="Tell us briefly how we can help..." maxlength="4000" required></textarea>
+              </div>
+              <button class="btn btn-primary form-submit" type="submit">Send my message <span aria-hidden="true">→</span></button>
+              <p class="form-privacy">Your details are used only to respond to your enquiry. Please do not include passwords or banking information.</p>
+            </form>
           </div>
         </div>
       </div>
@@ -389,7 +438,7 @@
 
   <script>
     // Reveal content gently as visitors scroll down the page.
-    const revealItems = document.querySelectorAll('.section-head, .service-card, .profile-card, .about-card, .step, .faq, .contact-info, .contact-note');
+    const revealItems = document.querySelectorAll('.section-head, .service-card, .profile-card, .about-card, .step, .faq, .contact-info, .contact-note, .contact-form-card');
     revealItems.forEach(item => item.classList.add('reveal'));
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const revealObserver = new IntersectionObserver((entries, observer) => {
