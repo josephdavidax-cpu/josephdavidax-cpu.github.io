@@ -246,6 +246,17 @@
     .service-points li { margin:7px 0; }
     .portfolio-section { background:#fff; }
     .portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .client-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .client-project-card { border-top:3px solid var(--teal); }
+    .client-project-heading { display:flex; align-items:center; gap:13px; margin:15px 0 10px; }
+    .client-project-heading h3 { margin:0 0 3px; }
+    .client-project-heading p { margin:0; color:var(--muted); font-size:.86rem; }
+    .client-avatar { display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:50%; color:#fff; background:linear-gradient(135deg,var(--teal),var(--navy-2)); font-weight:850; }
+    .portfolio-proof-note { display:flex; flex-direction:column; gap:5px; margin:24px 0 42px; padding:18px 20px; border:1px solid #cfe5df; border-radius:14px; background:#f0f8f6; color:#405367; }
+    .portfolio-proof-note strong { color:var(--navy); }
+    .portfolio-proof-note span { font-size:.9rem; }
+    .portfolio-sample-block > h3 { margin:8px 0 22px; color:var(--navy); font-size:1.45rem; }
+    @media(max-width:850px) { .client-project-grid { grid-template-columns:1fr 1fr; } }
     .portfolio-card { padding:28px; border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 12px 34px rgba(16,36,58,.045); }
     .sample-label { color:var(--teal-dark); font-size:.7rem; font-weight:850; letter-spacing:.13em; }
     .portfolio-card h3 { margin:12px 0 18px; color:var(--navy); font-size:1.18rem; }
@@ -309,7 +320,7 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
-        <a href="#portfolio">Our Approach</a>
+        <a href="#portfolio">Our Portfolio</a>
         <a href="#process">How It Works</a>
         <a href="#contact">Contact</a>
         <a class="btn btn-primary" href="https://wa.me/2347079125836" target="_blank" rel="noopener noreferrer">Get in Touch</a>
@@ -417,32 +428,61 @@
     <section class="portfolio-section" id="portfolio">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">Our work approach</span>
-          <h2>Professional documents built around the person.</h2>
-          <p>Every resume should reflect the applicant's real experience, strengths and target role. These examples show the type of improvements we focus on; they are illustrative examples, not client documents or promised outcomes.</p>
+          <span class="kicker">Selected client work</span>
+          <h2>Resume projects completed with individual clients.</h2>
+          <p>A look at the resume-writing support delivered through Apex Careers Connect. Each project is shaped around the client's own background, experience and career direction.</p>
         </div>
-        <div class="portfolio-grid">
-          <article class="portfolio-card">
-            <span class="sample-label">ILLUSTRATIVE EXAMPLE 01</span>
-            <h3>From duties to achievements</h3>
-            <div class="sample-before"><strong>Before</strong><p>“Responsible for customer service and daily reports.”</p></div>
-            <div class="sample-after"><strong>Improved approach</strong><p>“Supported daily customer enquiries, maintained accurate service records and prepared operational reports for team review.”</p></div>
-            <p class="sample-caption">The goal: communicate contribution clearly without inventing results.</p>
+        <div class="portfolio-grid client-project-grid">
+          <article class="portfolio-card client-project-card">
+            <span class="sample-label">CLIENT RESUME PROJECT</span>
+            <div class="client-project-heading"><span class="client-avatar">BR</span><div><h3>Ben Roberts</h3><p>Resume development and refinement</p></div></div>
+            <ul class="sample-list"><li>Reviewed and organised career information</li><li>Refined professional summary and experience sections</li><li>Improved document structure and presentation</li></ul>
+            <p class="sample-caption">Project focus: a clear, professional resume that presents the client's background accurately.</p>
           </article>
-          <article class="portfolio-card">
-            <span class="sample-label">ILLUSTRATIVE EXAMPLE 02</span>
-            <h3>Clear, recruiter-friendly structure</h3>
-            <ul class="sample-list"><li>Contact details and professional headline</li><li>Focused professional summary</li><li>Core skills matched to the role</li><li>Experience with clear achievement bullets</li><li>Education and relevant certifications</li></ul>
-            <p class="sample-caption">The goal: make relevant information easier to find and scan.</p>
+          <article class="portfolio-card client-project-card">
+            <span class="sample-label">CLIENT RESUME PROJECT</span>
+            <div class="client-project-heading"><span class="client-avatar">B</span><div><h3>Brian</h3><p>Resume writing support</p></div></div>
+            <ul class="sample-list"><li>Structured the supplied work history</li><li>Clarified skills and relevant experience</li><li>Polished wording for a professional presentation</li></ul>
+            <p class="sample-caption">Project focus: making relevant experience easier for recruiters to review.</p>
           </article>
-          <article class="portfolio-card">
-            <span class="sample-label">ILLUSTRATIVE EXAMPLE 03</span>
-            <h3>Application support beyond the CV</h3>
-            <ul class="sample-list"><li>Target-role and job description review</li><li>Tailored application messaging</li><li>Cover-letter planning</li><li>Interview preparation prompts</li></ul>
-            <p class="sample-caption">The goal: help candidates present a consistent, relevant application.</p>
+          <article class="portfolio-card client-project-card">
+            <span class="sample-label">CLIENT RESUME PROJECT</span>
+            <div class="client-project-heading"><span class="client-avatar">B</span><div><h3>Ben</h3><p>Resume review and improvement</p></div></div>
+            <ul class="sample-list"><li>Reviewed resume content and organisation</li><li>Improved clarity across key sections</li><li>Presented skills and experience in a consistent format</li></ul>
+            <p class="sample-caption">Project focus: a more organised and readable career document.</p>
+          </article>
+          <article class="portfolio-card client-project-card">
+            <span class="sample-label">CLIENT RESUME PROJECT</span>
+            <div class="client-project-heading"><span class="client-avatar">E</span><div><h3>Eric</h3><p>Resume writing and editing</p></div></div>
+            <ul class="sample-list"><li>Edited and refined supplied resume information</li><li>Strengthened professional wording and flow</li><li>Applied a clean, recruiter-friendly layout</li></ul>
+            <p class="sample-caption">Project focus: presenting the client's experience with greater clarity and confidence.</p>
           </article>
         </div>
-        <p class="portfolio-note">We work from accurate information supplied by each client. We do not fabricate qualifications, employment history, references or achievements.</p>
+        <div class="portfolio-proof-note"><strong>Our work, honestly represented.</strong><span>These are client project highlights, not endorsements or claims of job placement. Client names are shown in the shortened form supplied. We only publish full resume documents or direct client feedback with permission.</span></div>
+        <div class="portfolio-sample-block">
+          <span class="kicker">A sample of our standards</span>
+          <h3>What goes into a stronger resume</h3>
+          <div class="portfolio-grid">
+            <article class="portfolio-card">
+              <span class="sample-label">WRITING QUALITY</span>
+              <h3>From duties to clear contributions</h3>
+              <div class="sample-before"><strong>Basic wording</strong><p>“Responsible for customer service and daily reports.”</p></div>
+              <div class="sample-after"><strong>Refined example</strong><p>“Supported customer enquiries, maintained accurate service records and prepared operational reports for team review.”</p></div>
+              <p class="sample-caption">Illustrative wording only; the final resume must reflect the client's real work.</p>
+            </article>
+            <article class="portfolio-card">
+              <span class="sample-label">DOCUMENT STRUCTURE</span>
+              <h3>Clear, recruiter-friendly organisation</h3>
+              <ul class="sample-list"><li>Professional headline and contact details</li><li>Focused career summary</li><li>Relevant skills and strengths</li><li>Work history with clear bullet points</li><li>Education and relevant certifications</li></ul>
+            </article>
+            <article class="portfolio-card">
+              <span class="sample-label">APPLICATION READINESS</span>
+              <h3>Support beyond the resume</h3>
+              <ul class="sample-list"><li>Target-role alignment</li><li>Cover-letter guidance</li><li>Application messaging</li><li>Interview preparation support</li></ul>
+            </article>
+          </div>
+        </div>
+        <p class="portfolio-note">We work from accurate information supplied by each client. We do not fabricate qualifications, employment history, references, achievements, testimonials or hiring outcomes.</p>
       </div>
     </section>
 
