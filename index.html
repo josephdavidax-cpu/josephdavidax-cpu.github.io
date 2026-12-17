@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Apex Careers Connect supports job seekers with professional resume writing, job-search guidance and recruitment services.">
+  <meta name="description" content="Apex Careers Connect provides professional resume writing, job-search guidance and recruitment support. Connect with our team and take your next career step with confidence.">
   <meta name="theme-color" content="#10243a">
-  <title>Apex Careers Connect | Build Your Career With Confidence</title>
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apex Careers Connect | Professional Career Support">
+  <meta property="og:description" content="Professional resume writing, practical job-search guidance and recruitment support.">
+  <meta property="og:url" content="https://josephdavidax-cpu.github.io/">
+  <meta name="twitter:card" content="summary">
+  <title>Apex Careers Connect | Professional Career & Recruitment Support</title>
   <style>
     :root {
       --navy: #10243a;
@@ -99,6 +105,49 @@
     .cta-band { padding:50px; border-radius:26px; color:white; background:linear-gradient(115deg,var(--navy),#17665f); display:flex; align-items:center; justify-content:space-between; gap:30px; }
     .cta-band h2 { color:white; margin:0 0 8px; font-size:clamp(1.8rem,3vw,2.45rem); }
     .cta-band p { margin:0; color:#d5e5e8; }
+
+    /* Refined brand system and editorial layout */
+    :root { --teal:#087f78; --teal-dark:#06645f; --paper:#f3f7fa; --line:#dfe8ee; --shadow:0 22px 60px rgba(16,36,58,.09); --radius:22px; }
+    body { letter-spacing:-.008em; }
+    .topbar { background:#0a1c2c; }
+    header { box-shadow:0 5px 22px rgba(16,36,58,.045); }
+    .brand-mark { border-radius:14px; box-shadow:0 8px 18px rgba(14,148,136,.2); }
+    .nav-links a:not(.btn) { position:relative; padding:8px 0; }
+    .nav-links a:not(.btn):after { content:""; position:absolute; left:0; bottom:1px; width:0; height:2px; background:var(--teal); transition:width .22s ease; }
+    .nav-links a:not(.btn):hover:after { width:100%; }
+    .hero { background:radial-gradient(ellipse at 82% 15%,rgba(20,174,157,.27),transparent 34%),linear-gradient(118deg,#0b1e31 0%,#153a55 58%,#0b625e 100%); }
+    .hero-inner { padding-top:104px; padding-bottom:108px; }
+    .hero-panel { border-radius:28px; box-shadow:0 28px 70px rgba(0,0,0,.2); }
+    .btn { min-height:48px; }
+    .btn-primary { background:linear-gradient(135deg,#0b9488,#08766e); }
+    section { padding:92px 0; }
+    .kicker,.section-head .kicker { color:var(--teal-dark); font-size:.76rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+    .trust-strip { padding:24px 0; background:#fff; border-bottom:1px solid var(--line); }
+    .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .trust-item { display:flex; align-items:center; gap:14px; min-width:0; }
+    .trust-symbol { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:13px; color:var(--teal-dark); background:#e7f4f2; font-size:.78rem; font-weight:900; }
+    .trust-item strong,.trust-item span:last-child { display:block; }
+    .trust-item strong { color:var(--navy); font-size:.94rem; }
+    .trust-item div span { color:var(--muted); font-size:.82rem; }
+    .about-grid,.service-grid,.steps-grid,.faq-list { row-gap:32px; }
+    .service-card { border-radius:22px; padding:32px; box-shadow:0 12px 34px rgba(16,36,58,.045); }
+    .service-card:hover { transform:translateY(-7px); }
+    .service-icon { width:54px; height:54px; border-radius:17px; }
+    .profile-card { border-radius:22px; box-shadow:0 14px 36px rgba(16,36,58,.06); }
+    .cta-band { position:relative; overflow:hidden; box-shadow:0 22px 55px rgba(16,36,58,.13); }
+    .cta-band:after { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.15); border-radius:50%; right:-70px; top:-135px; box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025); pointer-events:none; }
+    .contact { background:linear-gradient(180deg,#f3f7fa,#edf3f7); }
+    .contact-form-card { border-radius:24px; }
+    .faq { padding:22px 24px; border:1px solid var(--line); border-radius:17px; background:#fff; }
+    .faq h3 { font-size:1.02rem; }
+    footer { background:#081827; }
+    .floating-whatsapp { position:fixed; z-index:30; right:22px; bottom:22px; display:inline-flex; align-items:center; gap:10px; padding:13px 18px; border-radius:999px; color:#fff; background:#128c7e; text-decoration:none; font-weight:800; box-shadow:0 12px 30px rgba(7,61,55,.28); transition:transform .2s,box-shadow .2s; }
+    .floating-whatsapp:hover { transform:translateY(-4px); box-shadow:0 17px 36px rgba(7,61,55,.34); }
+    .floating-whatsapp span:first-child { font-size:1.1rem; }
+    .form-success { margin:0 0 20px; padding:14px 16px; border:1px solid #a9d9cb; border-radius:12px; background:#eaf8f2; color:#155b45; font-weight:700; }
+    @media (max-width:850px) { .trust-grid { grid-template-columns:1fr; gap:15px; } section { padding:76px 0; } }
+    @media (max-width:640px) { .floating-whatsapp { right:14px; bottom:14px; padding:12px 15px; } .floating-whatsapp .float-label { display:none; } .trust-strip { padding:22px 0; } }
+
     .contact { background:var(--paper); }
     .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:35px; align-items:stretch; }
     .contact-info { padding:34px; border-radius:var(--radius); background:var(--navy); color:white; }
@@ -229,6 +278,14 @@
           <div class="panel-item"><span class="panel-icon">⌕</span><span><strong>Search with direction</strong><br>Approach opportunities with a clearer plan.</span></div>
           <div class="panel-item"><span class="panel-icon">◎</span><span><strong>Connect with purpose</strong><br>Get support with recruitment and candidate matching.</span></div>
         </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Our service commitments">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-symbol">01</span><div><strong>Personalised support</strong><span>Guidance shaped around your goals</span></div></div>
+        <div class="trust-item"><span class="trust-symbol">02</span><div><strong>Professional presentation</strong><span>Clear, thoughtful career documents</span></div></div>
+        <div class="trust-item"><span class="trust-symbol">03</span><div><strong>People-first approach</strong><span>Practical help at every step</span></div></div>
       </div>
     </section>
 
@@ -425,6 +482,8 @@
     </section>
   </main>
 
+  <a class="floating-whatsapp" href="https://wa.me/2347079125836" target="_blank" rel="noopener noreferrer" aria-label="Chat with Apex Careers Connect on WhatsApp"><span aria-hidden="true">◉</span><span class="float-label">Chat with us</span></a>
+
   <footer>
     <div class="container footer-inner">
       <div>
@@ -437,6 +496,19 @@
   </footer>
 
   <script>
+    // Show a clear confirmation after the enquiry service redirects back.
+    if (new URLSearchParams(window.location.search).get('message') === 'sent') {
+      const form = document.getElementById('enquiry-form');
+      if (form) {
+        const notice = document.createElement('p');
+        notice.className = 'form-success';
+        notice.setAttribute('role', 'status');
+        notice.textContent = 'Thank you. Your message has been submitted. We will review your enquiry and get back to you.';
+        form.parentNode.insertBefore(notice, form);
+        history.replaceState({}, document.title, window.location.pathname + '#contact');
+      }
+    }
+
     // Reveal content gently as visitors scroll down the page.
     const revealItems = document.querySelectorAll('.section-head, .service-card, .profile-card, .about-card, .step, .faq, .contact-info, .contact-note, .contact-form-card');
     revealItems.forEach(item => item.classList.add('reveal'));
