@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Apex Careers Connect provides professional resume writing, job-search guidance and recruitment support. Connect with our team and take your next career step with confidence.">
   <meta name="theme-color" content="#10243a">
+  <meta name="keywords" content="professional resume writing, ATS-friendly CV, cover letters, job search support, recruitment services, career guidance">
+  <meta name="author" content="Apex Careers Connect">
+  <link rel="canonical" href="https://josephdavidax-cpu.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%230e9488%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2742%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial,sans-serif%27 font-weight=%27bold%27%3EA%3C/text%3E%3C/svg%3E">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apex Careers Connect">
   <meta property="og:title" content="Apex Careers Connect | Professional Career Support">
   <meta property="og:description" content="Professional resume writing, practical job-search guidance and recruitment support.">
   <meta property="og:url" content="https://josephdavidax-cpu.github.io/">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Apex Careers Connect | Professional Career Support">
+  <meta name="twitter:description" content="Resume writing, job-search guidance and recruitment support.">
   <title>Apex Careers Connect | Professional Career & Recruitment Support</title>
   <style>
     :root {
@@ -233,7 +240,55 @@
       .hero-actions .btn { width:100%; }
       .footer-inner { align-items:flex-start; flex-direction:column; }
     }
+
+    /* Expanded service detail, portfolio and audience pathways */
+    .service-points { margin:18px 0 0; padding:0 0 0 19px; color:#536679; font-size:.92rem; }
+    .service-points li { margin:7px 0; }
+    .portfolio-section { background:#fff; }
+    .portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .portfolio-card { padding:28px; border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 12px 34px rgba(16,36,58,.045); }
+    .sample-label { color:var(--teal-dark); font-size:.7rem; font-weight:850; letter-spacing:.13em; }
+    .portfolio-card h3 { margin:12px 0 18px; color:var(--navy); font-size:1.18rem; }
+    .sample-before,.sample-after { padding:15px; border-radius:13px; margin:11px 0; }
+    .sample-before { background:#f5f7f9; border:1px solid #e7edf1; }
+    .sample-after { background:#eaf6f3; border:1px solid #cce8e1; }
+    .sample-before p,.sample-after p { margin:6px 0 0; color:#425468; font-size:.92rem; }
+    .sample-before strong,.sample-after strong { color:var(--navy); font-size:.83rem; }
+    .sample-list { padding-left:19px; color:#425468; }
+    .sample-list li { margin:9px 0; }
+    .sample-caption,.portfolio-note { color:var(--muted); font-size:.86rem; }
+    .portfolio-note { margin:24px 0 0; padding:16px 19px; background:var(--paper); border-radius:12px; }
+    .audience-section { background:var(--paper); }
+    .audience-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .audience-card { padding:36px; border:1px solid var(--line); border-radius:23px; background:#fff; box-shadow:0 12px 34px rgba(16,36,58,.05); }
+    .audience-card h2 { font-size:clamp(1.65rem,3vw,2.25rem); }
+    .audience-card p { color:var(--muted); margin:0 0 24px; }
+    .audience-employers { color:#fff; background:linear-gradient(135deg,#10243a,#17665f); border-color:transparent; }
+    .audience-employers h2 { color:#fff; }
+    .audience-employers .kicker { color:#a9e6dc; }
+    .audience-employers p { color:#d5e5e8; }
+    .pricing-note { width:min(1120px,calc(100% - 40px)); margin:0 auto 80px; padding:26px 30px; display:flex; align-items:center; justify-content:space-between; gap:24px; border:1px solid var(--line); border-radius:18px; background:#f8fbfc; }
+    .pricing-note strong { color:var(--navy); font-size:1.05rem; }
+    .pricing-note p { margin:5px 0 0; color:var(--muted); }
+    @media(max-width:850px) { .portfolio-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:640px) { .portfolio-grid,.audience-grid { grid-template-columns:1fr; } .pricing-note { width:calc(100% - 30px); margin-bottom:60px; padding:24px; align-items:stretch; flex-direction:column; } .pricing-note .btn { width:100%; } }
+
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Apex Careers Connect",
+    "url": "https://josephdavidax-cpu.github.io/",
+    "email": "david.joseph@apexcareerconnectteam.com",
+    "telephone": "+2347079125836",
+    "description": "Professional resume writing, job-search guidance and recruitment support.",
+    "areaServed": "Worldwide",
+    "sameAs": ["https://wa.me/2347079125836"]
+  }
+  </script>
+
 </head>
 <body>
   <div class="topbar">
@@ -254,6 +309,7 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#portfolio">Our Approach</a>
         <a href="#process">How It Works</a>
         <a href="#contact">Contact</a>
         <a class="btn btn-primary" href="https://wa.me/2347079125836" target="_blank" rel="noopener noreferrer">Get in Touch</a>
@@ -335,22 +391,75 @@
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">▤</div>
             <h3>Professional Resume Writing</h3>
-            <p>Present your skills, work history and achievements in a clear, professional resume tailored to your experience and career direction.</p>
+            <p>Turn your experience into a clear, professional application document tailored to your target roles and career level.</p>
+            <ul class="service-points"><li>Resume writing and rewriting</li><li>ATS-conscious structure and formatting</li><li>Achievement-focused content and editing</li><li>Cover-letter support by request</li></ul>
             <a href="#contact">Enquire about resumes →</a>
           </article>
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">⌕</div>
             <h3>Job Search Assistance</h3>
-            <p>Get practical guidance on identifying relevant opportunities, preparing applications and approaching your job search with focus.</p>
+            <p>Get practical, structured support to approach your job search with direction and stronger application materials.</p>
+            <ul class="service-points"><li>Job-search planning and role targeting</li><li>Application and cover-letter guidance</li><li>Interview preparation guidance</li><li>LinkedIn profile guidance by request</li></ul>
             <a href="#contact">Get job-search support →</a>
           </article>
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">♧</div>
             <h3>Recruitment Services</h3>
-            <p>Support for employers seeking candidates, with an emphasis on understanding role requirements and identifying suitable talent.</p>
+            <p>Recruitment support for employers who want to clarify role requirements and connect with candidates whose experience may fit their needs.</p>
+            <ul class="service-points"><li>Role and candidate requirement discussions</li><li>Candidate sourcing and screening support</li><li>Shortlisting coordination by agreement</li><li>Recruitment enquiries for organisations</li></ul>
             <a href="#contact">Discuss recruitment →</a>
           </article>
         </div>
+      </div>
+    </section>
+
+
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Our work approach</span>
+          <h2>Professional documents built around the person.</h2>
+          <p>Every resume should reflect the applicant's real experience, strengths and target role. These examples show the type of improvements we focus on; they are illustrative examples, not client documents or promised outcomes.</p>
+        </div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card">
+            <span class="sample-label">ILLUSTRATIVE EXAMPLE 01</span>
+            <h3>From duties to achievements</h3>
+            <div class="sample-before"><strong>Before</strong><p>“Responsible for customer service and daily reports.”</p></div>
+            <div class="sample-after"><strong>Improved approach</strong><p>“Supported daily customer enquiries, maintained accurate service records and prepared operational reports for team review.”</p></div>
+            <p class="sample-caption">The goal: communicate contribution clearly without inventing results.</p>
+          </article>
+          <article class="portfolio-card">
+            <span class="sample-label">ILLUSTRATIVE EXAMPLE 02</span>
+            <h3>Clear, recruiter-friendly structure</h3>
+            <ul class="sample-list"><li>Contact details and professional headline</li><li>Focused professional summary</li><li>Core skills matched to the role</li><li>Experience with clear achievement bullets</li><li>Education and relevant certifications</li></ul>
+            <p class="sample-caption">The goal: make relevant information easier to find and scan.</p>
+          </article>
+          <article class="portfolio-card">
+            <span class="sample-label">ILLUSTRATIVE EXAMPLE 03</span>
+            <h3>Application support beyond the CV</h3>
+            <ul class="sample-list"><li>Target-role and job description review</li><li>Tailored application messaging</li><li>Cover-letter planning</li><li>Interview preparation prompts</li></ul>
+            <p class="sample-caption">The goal: help candidates present a consistent, relevant application.</p>
+          </article>
+        </div>
+        <p class="portfolio-note">We work from accurate information supplied by each client. We do not fabricate qualifications, employment history, references or achievements.</p>
+      </div>
+    </section>
+
+    <section class="audience-section" id="job-seekers-employers">
+      <div class="container audience-grid">
+        <article class="audience-card">
+          <span class="kicker">For job seekers</span>
+          <h2>Present your experience with confidence.</h2>
+          <p>Tell us about your target role, career level and the support you need. We can discuss the right combination of resume writing and job-search guidance.</p>
+          <a class="btn btn-primary" href="#contact" data-service="Professional resume writing">Discuss career support →</a>
+        </article>
+        <article class="audience-card audience-employers">
+          <span class="kicker">For employers</span>
+          <h2>Find support for your hiring needs.</h2>
+          <p>Share the role, key responsibilities, essential skills, location and expected hiring timeline. We can discuss the recruitment support required before agreeing on next steps.</p>
+          <a class="btn btn-light" href="#contact" data-service="Recruitment services">Discuss recruitment →</a>
+        </article>
       </div>
     </section>
 
@@ -380,6 +489,11 @@
         </div>
       </div>
     </section>
+
+        <div class="pricing-note">
+          <div><strong>Clear scope before work begins</strong><p>Every request is different. Contact us with your needs and we will discuss the service, deliverables, timeline and quotation before you decide to proceed.</p></div>
+          <a class="btn btn-primary" href="#contact">Request a quotation →</a>
+        </div>
 
     <section>
       <div class="container">
@@ -480,6 +594,23 @@
           <article class="faq">
             <h3>How can an employer discuss recruitment?</h3>
             <p>Contact us with details of the role, required skills and your organisation's hiring needs so we can discuss the enquiry.</p>
+          </article>
+
+          <article class="faq">
+            <h3>What information do you need to prepare a resume?</h3>
+            <p>Usually your current resume or work history, education, skills, achievements and the type of roles you are targeting. We will explain what is needed for your request.</p>
+          </article>
+          <article class="faq">
+            <h3>Do you guarantee interviews or employment?</h3>
+            <p>No. We help improve the quality and clarity of your applications, but employers make their own shortlisting and hiring decisions.</p>
+          </article>
+          <article class="faq">
+            <h3>How are service fees and timelines decided?</h3>
+            <p>They depend on the service and scope of work. We discuss the deliverables, expected timeline and quotation with you before work begins.</p>
+          </article>
+          <article class="faq">
+            <h3>How can an employer request recruitment support?</h3>
+            <p>Use the contact form and select recruitment services. Include the job title, location, key requirements and expected timeline.</p>
           </article>
         </div>
       </div>
