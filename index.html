@@ -119,6 +119,25 @@
     .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
     footer a { color:#d8eee9; text-decoration:none; }
     .footer-small { font-size:.88rem; }
+
+    /* Subtle, polished motion */
+    @keyframes riseIn { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes softFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
+    .hero-inner > div:first-child { animation:riseIn .85s ease both; }
+    .hero-panel { animation:riseIn 1s .15s ease both, softFloat 7s 1.2s ease-in-out infinite; }
+    .service-card,.profile-card,.about-card,.step,.faq,.contact-info,.contact-note { transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+    .service-card:hover,.profile-card:hover,.about-card:hover,.contact-note:hover { transform:translateY(-6px); box-shadow:0 18px 38px rgba(16,36,58,.11); border-color:#c8e5e0; }
+    .step:hover { transform:translateY(-4px); }
+    .btn { transition:transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .btn:hover { box-shadow:0 12px 25px rgba(16,36,58,.14); }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    .email-address { overflow-wrap:anywhere; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+
     @media (max-width: 850px) {
       .hero-inner { grid-template-columns:1fr; gap:35px; padding:70px 0 78px; }
       .hero-panel { max-width:600px; }
@@ -148,7 +167,7 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <span>Career support that helps you move forward</span>
-      <span><a href="mailto:david.joseph@apexcareerconnectteam.com">david.joseph@apexcareerconnectteam.com</a></span>
+      <span><a class="email-address" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect">david.joseph@apexcareerconnectteam.com</a></span>
     </div>
   </div>
 
@@ -307,7 +326,7 @@
             <p>We look forward to hearing from you.</p>
             <div class="contact-line">
               <span aria-hidden="true">✉</span>
-              <div><strong>Email</strong><a href="mailto:david.joseph@apexcareerconnectteam.com">david.joseph@apexcareerconnectteam.com</a></div>
+              <div><strong>Email</strong><a class="email-address" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect">david.joseph@apexcareerconnectteam.com</a></div>
             </div>
             <div class="contact-line">
               <span aria-hidden="true">◉</span>
@@ -315,7 +334,7 @@
             </div>
             <div class="contact-actions">
               <a class="btn btn-primary" href="https://wa.me/2347079125836" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
-              <a class="btn btn-light" href="mailto:david.joseph@apexcareerconnectteam.com">Send an email</a>
+              <a class="btn btn-light" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect&amp;body=Hello%20Apex%20Careers%20Connect%2C%0A%0AI%20would%20like%20to%20make%20an%20enquiry.%0A%0AName%3A%0AService%20needed%3A%0AMessage%3A%0A">Send an email</a>
             </div>
           </div>
           <div class="contact-note">
@@ -323,7 +342,7 @@
             <p><strong>Job seekers:</strong> Tell us about the roles you are targeting and the career support you need.</p>
             <p><strong>Employers:</strong> Share the position you are hiring for, the skills required and how we can contact you.</p>
             <p>We will review your enquiry and respond using the contact details you provide. Please do not send passwords, bank details or other sensitive personal information.</p>
-            <a class="btn btn-outline" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect">Email your enquiry →</a>
+            <a class="btn btn-outline" href="mailto:david.joseph@apexcareerconnectteam.com?subject=Enquiry%20-%20Apex%20Careers%20Connect&amp;body=Hello%20Apex%20Careers%20Connect%2C%0A%0AName%3A%0AService%20needed%3A%0AMessage%3A%0A">Email your enquiry →</a>
           </div>
         </div>
       </div>
@@ -369,6 +388,23 @@
   </footer>
 
   <script>
+    // Reveal content gently as visitors scroll down the page.
+    const revealItems = document.querySelectorAll('.section-head, .service-card, .profile-card, .about-card, .step, .faq, .contact-info, .contact-note');
+    revealItems.forEach(item => item.classList.add('reveal'));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => {
