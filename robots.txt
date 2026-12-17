@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://josephdavidax-cpu.github.io/sitemap.xml
