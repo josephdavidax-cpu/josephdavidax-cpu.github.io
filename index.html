@@ -585,9 +585,14 @@
             <p id="speakerScript">A strong resume helps an employer quickly understand your experience, skills and value. Start with your contact details and a clear professional summary. Then show your work experience, education and relevant skills. Use simple headings, clear formatting and honest achievements. Most importantly, tailor your resume to the role you want.</p>
             <div class="speaker-topics" aria-label="Choose a presentation topic">
               <button type="button" class="speaker-topic active" data-topic="resume">Resume writing</button>
-              <button type="button" class="speaker-topic" data-topic="cover">Cover letters</button>
+              <button type="button" class="speaker-topic" data-topic="backend">Backend & AI resume</button>
+              <button type="button" class="speaker-topic" data-topic="seo">SEO executive resume</button>
+              <button type="button" class="speaker-topic" data-topic="data">Data analyst resume</button>
+              <button type="button" class="speaker-topic" data-topic="executive">Executive bio</button>
               <button type="button" class="speaker-topic" data-topic="pitch">Elevator pitch</button>
+              <button type="button" class="speaker-topic" data-topic="cover">Cover letters</button>
             </div>
+            <p class="speaker-case-note">Real-world resume case studies, rewritten as privacy-safe demonstrations. Personal contact details are not shown.</p>
             <div class="speaker-controls">
               <button type="button" class="btn btn-primary" id="speakerPlay">▶ Play presentation</button>
               <button type="button" class="btn btn-outline" id="speakerStop">■ Stop</button>
@@ -761,8 +766,12 @@
     const speakerPlay = document.getElementById('speakerPlay');
     const speakerStop = document.getElementById('speakerStop');
     const speakerLessons = {
-      resume: { title: 'How to build a strong professional resume', text: 'A strong resume helps an employer quickly understand your experience, skills and value. Start with your contact details and a clear professional summary. Then show your work experience, education and relevant skills. Use simple headings, clear formatting and honest achievements. Most importantly, tailor your resume to the role you want.' },
-      cover: { title: 'How to write a clear cover letter', text: 'A good cover letter connects your experience to the job you are applying for. Address the employer professionally, mention the role, and explain why your skills match the requirements. Give one or two specific examples from your experience. Keep the letter focused, check your spelling, and finish with a polite expression of interest. Do not simply repeat your entire resume.' },
+      resume: { title: 'How I turn a resume into a clear career story', text: 'In my resume-writing process, I first identify the role the client wants. I then organise the evidence: experience, education, technical skills and measurable achievements. I strengthen the professional summary, make the most relevant results easy to find, and use clean, applicant-tracking-system-conscious formatting. Every statement must remain accurate and supported by the client information.' },
+      backend: { title: 'Backend and AI engineer resume case study', text: 'This anonymised case study is based on a backend and AI engineering resume I reviewed. The strongest story is not simply a long list of tools. It is the impact: improving processing throughput by 70 percent, reducing operating costs by more than four thousand US dollars per month, and maintaining more than 99 percent uptime. I would bring those results forward, group the cloud and AI skills clearly, and connect each achievement to the engineering challenge it solved.' },
+      seo: { title: 'SEO director resume case study', text: 'This anonymised SEO leadership example shows how to present a senior career. I would lead with the candidate’s strategic scope, team leadership and commercial outcomes. The resume includes examples such as growing online sales, improving average order value, and leading search, content and conversion programmes. I would organise the experience around measurable business impact rather than a long list of marketing duties.' },
+      data: { title: 'Data analyst resume case study', text: 'This anonymised data analyst example brings SQL, Power BI, DAX, data modelling and automation together under a clear professional profile. The experience is organised around dashboards, key performance indicators, data integration and business decision support. I would make the tools easy to scan and explain what the analysis helped the organisation understand or improve, without inventing numbers that were not provided.' },
+      executive: { title: 'Executive bio and leadership profile case study', text: 'This anonymised executive communications example demonstrates how to build a strong leadership biography. I would introduce the leader’s executive scope, advisory responsibilities and international experience, then select a few proof points: leading a team of more than 70 professionals, working across 48 markets, and contributing to nearly 20 percent enrolment growth. The bio should be concise, credible and written for boards, senior stakeholders and speaking opportunities.' },
+      cover: { title: 'How to write a clear cover letter', text: 'A good cover letter connects a person’s experience to the job they are applying for. I address the employer professionally, mention the role, and explain why the candidate’s skills match the requirements. I use one or two specific examples from the person’s real experience. The letter stays focused, avoids repeating the whole resume, and ends with a confident, polite expression of interest.' },
       pitch: { title: 'How to introduce yourself with an elevator pitch', text: 'An elevator pitch is a short introduction that explains who you are, what you do well, and what opportunity you are looking for. Start with your professional background. Mention one or two strengths or achievements that are relevant. Then say what kind of role or connection you are seeking. Keep it natural, confident and brief, and practise until it sounds like you.' }
     };
     let selectedLesson = 'resume';
@@ -770,7 +779,7 @@
     function choosePresenterVoice() {
       if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices();
-      selectedVoice = voices.find(v => /male|david|daniel|james|mark|alex|google uk english male/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang)) || voices[0] || null;
+      selectedVoice = voices.find(v => /male|david|daniel|james|mark|alex|thomas|george|ryan|google.*male|microsoft.*male/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang) && /david|daniel|james|mark|alex|thomas|george|ryan/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang)) || voices[0] || null;
     }
     if ('speechSynthesis' in window) {
       choosePresenterVoice();
@@ -798,7 +807,7 @@
       const utterance = new SpeechSynthesisUtterance(speakerLessons[selectedLesson].text);
       if (selectedVoice) utterance.voice = selectedVoice;
       utterance.rate = 0.94;
-      utterance.pitch = 0.88;
+      utterance.pitch = 0.78;
       utterance.onstart = () => { speakerStatus.textContent = 'Speaking'; presenter.classList.add('is-speaking'); };
       utterance.onend = () => { speakerStatus.textContent = 'Presentation finished'; presenter.classList.remove('is-speaking'); };
       utterance.onerror = () => { speakerStatus.textContent = 'Voice playback stopped'; presenter.classList.remove('is-speaking'); };
